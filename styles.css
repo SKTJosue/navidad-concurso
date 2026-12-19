@@ -1,0 +1,142 @@
+:root{
+  --night1:#0b1437; --night2:#1a2a5e; --gold:#f7c948; --gold2:#ffe9a3;
+  --red:#c0392b; --green:#1e6b46; --cream:#fff8e7;
+}
+/* Todo está en rem: al cambiar el font-size de html, TODA la página escala */
+html{font-size:clamp(15px,1.1vw + 6px,24px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh; font-family:'Lora',Georgia,serif; color:var(--cream);
+  background:radial-gradient(ellipse at top,var(--night2),var(--night1) 70%) fixed;
+  overflow-x:hidden;
+}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:50}
+header{text-align:center;padding:1.75rem 1rem .4rem}
+h1{font-family:'Mountains of Christmas',Georgia,serif;font-size:clamp(2rem,5vw,3.6rem);color:var(--gold);text-shadow:0 0 1.1rem rgba(247,201,72,.5)}
+header p{max-width:42rem;margin:.5rem auto 0;opacity:.85;font-style:italic}
+.garland{height:.9rem;margin:.9rem auto 0;max-width:56rem;border-radius:.5rem;
+  background:repeating-linear-gradient(90deg,var(--green) 0 1.4rem,var(--red) 1.4rem 1.9rem,var(--green) 1.9rem 3.25rem,var(--gold) 3.25rem 3.6rem);
+  box-shadow:0 .12rem .6rem rgba(0,0,0,.5)}
+main{max-width:69rem;margin:0 auto;padding:1.1rem 1rem 3rem;display:grid;gap:1.25rem;grid-template-columns:1.5fr 1fr}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.panel{background:rgba(255,248,231,.07);border:1px solid rgba(247,201,72,.35);border-radius:1.1rem;padding:1.1rem;backdrop-filter:blur(4px)}
+.scene-wrap{padding:.5rem;overflow:hidden}
+svg#scene{width:100%;height:auto;display:block;border-radius:.75rem}
+.piece{opacity:0;transform:translateY(14px);transition:opacity 1.2s ease,transform 1.2s ease;transform-box:fill-box}
+.piece.show{opacity:1;transform:none}
+.twinkle{animation:tw 2.5s infinite ease-in-out}
+@keyframes tw{50%{opacity:.25}}
+.glow{animation:gl 3s infinite ease-in-out}
+@keyframes gl{50%{opacity:.5}}
+.progress{display:flex;align-items:center;gap:.75rem;margin:.75rem .25rem .15rem}
+.bar{flex:1;height:.75rem;border-radius:.5rem;background:rgba(255,255,255,.15);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .8s}
+.count{font-family:'Mountains of Christmas';font-size:1.5rem;color:var(--gold)}
+h2{font-family:'Mountains of Christmas';color:var(--gold);font-size:1.6rem;margin-bottom:.5rem}
+label{display:block;margin-bottom:.5rem}
+.row{display:flex;gap:.5rem}
+input{flex:1;padding:.75rem .9rem;border-radius:.75rem;border:.15rem solid var(--gold);background:#0e1a45;color:var(--cream);font:inherit;font-size:1.1rem;min-width:0}
+input:focus{outline:none;box-shadow:0 0 0 .2rem rgba(247,201,72,.35)}
+button{padding:.75rem 1.1rem;border:0;border-radius:.75rem;background:linear-gradient(#e04b3a,var(--red));color:#fff;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 .2rem 0 #7d2118}
+button:active{transform:translateY(2px);box-shadow:none}
+button.ghost{background:transparent;border:1px solid var(--gold);color:var(--gold);box-shadow:none;font-size:.85rem;padding:.4rem .75rem;margin-top:.6rem}
+#msg{min-height:1.4em;margin-top:.5rem;color:#ffb4a8;font-size:.95rem}
+.card{margin-top:.9rem;padding:.9rem;border-radius:.9rem;background:linear-gradient(160deg,rgba(247,201,72,.2),rgba(255,255,255,.05));border-left:.3rem solid var(--gold);animation:pop .6s}
+@keyframes pop{from{opacity:0;transform:scale(.95)}}
+.card h3{color:var(--gold2);font-size:1.15rem}
+.card .ref{font-style:italic;color:var(--gold);font-size:.9rem;margin:.1rem 0 .4rem}
+.card p{font-size:.95rem;line-height:1.5}
+.card .egw{margin-top:.4rem;font-size:.85rem;opacity:.8}
+.words{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.orn{padding:.3rem .75rem;border-radius:999px;font-weight:600;color:#1b1b1b;background:var(--gold);box-shadow:0 0 .6rem rgba(247,201,72,.5);animation:pop .5s}
+.orn:nth-child(3n+1){background:#ff8a7a}.orn:nth-child(3n+2){background:#9be0b3}
+ol.items{margin:.75rem 0 0 0;list-style:none;display:grid;gap:.3rem;font-size:.88rem}
+ol.items li{opacity:.55;padding-left:1.6rem;position:relative}
+ol.items li::before{content:"☆";position:absolute;left:0;color:var(--gold)}
+ol.items li.done{opacity:1}
+ol.items li.done::before{content:"★"}
+.final{display:none;text-align:center;margin-top:.9rem}
+.final.on{display:block;animation:pop 1s}
+.final p{font-size:1.05rem;line-height:1.6}
+footer{text-align:center;opacity:.6;font-size:.8rem;padding-bottom:1.5rem}
+.kw{color:var(--gold2);margin-right:.25rem}
+input.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* ======================================================
+   MODO TV / MONITOR GRANDE (≥ 1280 px de ancho, horizontal)
+   Cubre Full HD (1920×1080) y 4K (3840×2160) de 55"+.
+   La página ocupa toda la pantalla, sin scroll, con letra
+   grande para verse desde lejos.
+   ====================================================== */
+@media (min-width:1280px) and (min-aspect-ratio:4/3){
+  /* 1rem = 1.05 % del ancho: 1080p ≈ 20 px, 4K ≈ 40 px */
+  html{font-size:1.05vw}
+  body{height:100vh;display:flex;flex-direction:column;overflow:hidden}
+  header{padding:.8rem 2rem .1rem;flex:none}
+  h1{font-size:3.2rem}
+  header p{max-width:none;font-size:1.05rem;margin-top:.2rem}
+  .garland{max-width:none;margin:.5rem 2rem 0;height:.7rem}
+  main{flex:1;min-height:0;max-width:none;width:100%;margin:0;padding:.9rem 2rem .6rem;
+       grid-template-columns:1.7fr 1fr;gap:1.3rem}
+  .scene-wrap{display:flex;flex-direction:column;justify-content:center;min-height:0}
+  svg#scene{flex:none;width:100%;max-height:calc(100vh - 17rem);margin:0 auto}   /* nunca excede el alto de la pantalla */
+  .words{display:none}   /* las palabras ya aparecen marcadas en la lista de pistas */
+  aside{display:flex;flex-direction:column;gap:1rem;min-height:0}
+  aside .panel{margin:0 !important}
+  aside .panel:first-child{flex:none}
+  aside .panel:last-child{flex:1;min-height:0;overflow:hidden}
+  h2{font-size:1.9rem}
+  input{font-size:1.5rem;padding:.7rem 1rem}
+  button{font-size:1.3rem}
+  #msg{font-size:1.15rem}
+  .card h3{font-size:1.6rem}
+  .card .ref{font-size:1.15rem}
+  .card p{font-size:1.2rem}
+  .card .egw{font-size:1.05rem}
+  .orn{font-size:1.15rem}
+  .count{font-size:2.2rem}
+  .bar{height:1rem}
+  ol.items{font-size:1.02rem;grid-template-columns:1fr 1fr;gap:.45rem 1.2rem}
+  .final p{font-size:1.25rem}
+  label{display:none}
+  h2{margin-bottom:.4rem}
+  #msg{min-height:1.2em;margin-top:.3rem}
+  .card{margin-top:.5rem}
+  .card p{font-size:1.1rem;line-height:1.4}
+  .card .egw{font-size:1rem}
+  aside .panel{padding:.9rem 1rem}
+  footer{display:none}
+}
+
+ol.items li.done .hint{display:none}
+ol.items li.done .kw{font-size:1.1em}
+
+/* --- botón de pista, tarjeta de pista y panel de significados --- */
+.hintbtn{background:linear-gradient(#f9d85c,#e0a91f);color:#3b2a00;box-shadow:0 .2rem 0 #8a6510;white-space:nowrap}
+.card .sig{font-size:1rem;color:var(--gold);letter-spacing:.03em;margin-bottom:.15rem}
+.card .sig b{font-family:'Mountains of Christmas';font-size:1.7em;color:#fff;text-shadow:0 0 .6rem rgba(247,201,72,.6)}
+.card.hint{border-left-color:#7fd1ff;background:linear-gradient(160deg,rgba(127,209,255,.18),rgba(255,255,255,.05))}
+.card.hint .sig{color:#9fdcff}
+.card .verse{font-size:1.15rem;font-style:italic;line-height:1.5}
+.card .letter{margin-top:.4rem;color:var(--gold2);font-weight:600}
+.meanings{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:.5rem}
+.m{text-align:center;padding:.5rem .3rem;border-radius:.8rem;border:1px dashed rgba(247,201,72,.35);opacity:.55;transition:.6s}
+.m b{display:block;font-family:'Mountains of Christmas';font-size:1.35rem;color:rgba(255,255,255,.5)}
+.m small{font-size:.75rem;opacity:.8}
+.m.on{opacity:1;border:1px solid var(--gold);background:rgba(247,201,72,.15);box-shadow:0 0 .8rem rgba(247,201,72,.35);animation:pop .6s}
+.m.on b{color:var(--gold2)}
+.fw{font-family:'Mountains of Christmas';font-size:1.6rem;color:var(--gold2);margin:.3rem 0}
+.fh{opacity:.8;margin-bottom:.4rem}
+@media(min-width:620px){.meanings{grid-template-columns:repeat(5,1fr)}}
+@media (min-width:1280px) and (min-aspect-ratio:4/3){
+  .meanings{grid-template-columns:repeat(5,1fr);gap:.6rem}
+  .m{padding:.7rem .2rem}
+  .m b{font-size:1.55rem}
+  .m small{font-size:1rem}
+  .card .sig{font-size:1.2rem}
+  .card .verse{font-size:1.4rem}
+  .card .letter{font-size:1.2rem}
+  .hintbtn{font-size:1.3rem}
+  .fw{font-size:2rem}
+}

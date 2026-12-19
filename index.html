@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armando el Pesebre · Concurso de Navidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<header>
+  <h1>✦ Armemos el Pesebre ✦</h1>
+  <p>Descubre las <b>10 palabras clave</b> del nacimiento de Jesús. Escribe la palabra (pastores, estrella, pesebre…) o pide una 💡 pista bíblica. Cada pieza revela lo que significa la Navidad.</p>
+  <div class="garland"></div>
+</header>
+
+<main>
+  <section class="panel scene-wrap">
+    <svg id="scene" viewBox="0 0 800 500" role="img" aria-label="Pesebre del nacimiento de Jesús">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a24"/><stop offset=".7" stop-color="#1c2f6b"/><stop offset="1" stop-color="#3a4f8f"/></linearGradient>
+        <radialGradient id="halo"><stop offset="0" stop-color="#fff6c2" stop-opacity=".95"/><stop offset="1" stop-color="#fff6c2" stop-opacity="0"/></radialGradient>
+        <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0" stop-opacity=".55"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></linearGradient>
+        <polygon id="starShape" points="0,-26 7,-8 26,-8 11,3 17,22 0,10 -17,22 -11,3 -26,-8 -7,-8"/>
+      </defs>
+      <rect width="800" height="500" fill="url(#sky)"/>
+      <!-- estrellitas de fondo -->
+      <g fill="#fff">
+        <circle class="twinkle" cx="60" cy="50" r="1.6"/><circle class="twinkle" style="animation-delay:.6s" cx="170" cy="90" r="1.2"/>
+        <circle class="twinkle" style="animation-delay:1.1s" cx="300" cy="40" r="1.5"/><circle class="twinkle" style="animation-delay:.3s" cx="520" cy="60" r="1.3"/>
+        <circle class="twinkle" style="animation-delay:1.7s" cx="650" cy="35" r="1.7"/><circle class="twinkle" style="animation-delay:.9s" cx="740" cy="100" r="1.2"/>
+        <circle class="twinkle" style="animation-delay:1.4s" cx="470" cy="120" r="1.1"/><circle class="twinkle" cx="100" cy="170" r="1.1"/>
+      </g>
+      <!-- suelo -->
+      <path d="M0 400 Q200 370 400 392 T800 380 V500 H0Z" fill="#e8eefc"/>
+      <path d="M0 420 Q250 400 450 418 T800 410 V500 H0Z" fill="#cfd9f2"/>
+
+      <!-- 1 BELÉN -->
+      <g id="p1" class="piece">
+        <path d="M470 400 Q620 280 800 330 V400Z" fill="#26376f"/>
+        <g fill="#0f1a45">
+          <rect x="560" y="320" width="40" height="42"/><polygon points="555,320 580,298 605,320"/>
+          <rect x="615" y="335" width="34" height="34"/><polygon points="610,335 632,316 654,335"/>
+          <rect x="665" y="318" width="44" height="46"/><polygon points="660,318 687,294 714,318"/>
+          <rect x="722" y="340" width="30" height="30"/><polygon points="717,340 737,324 757,340"/>
+        </g>
+        <g fill="#ffd966"><rect x="575" y="335" width="9" height="12"/><rect x="627" y="347" width="8" height="10"/><rect x="682" y="332" width="9" height="13"/><rect x="733" y="350" width="7" height="9"/></g>
+      </g>
+
+      <!-- 5 EL ESTABLO -->
+      <g id="p5" class="piece">
+        <rect x="300" y="235" width="12" height="165" fill="#6b4423"/>
+        <rect x="488" y="235" width="12" height="165" fill="#6b4423"/>
+        <polygon points="262,240 400,148 538,240" fill="#8a5a2b"/>
+        <polygon points="262,240 400,148 538,240 520,240 400,166 280,240" fill="#5a3a1c"/>
+        <rect x="312" y="240" width="176" height="160" fill="#2b1c14" opacity=".55"/>
+        <path d="M300 396 Q400 372 500 396 L520 408 H280Z" fill="#d9b04a"/>
+        <g stroke="#b88a2a" stroke-width="2"><path d="M310 398l-6 8M335 392l-5 9M360 390l-4 10M440 390l4 10M465 392l5 9M490 398l6 8"/></g>
+      </g>
+
+      <!-- 3 MARÍA -->
+      <g id="p3" class="piece">
+        <path d="M335 400 Q318 330 336 300 Q352 290 366 300 Q382 330 372 400Z" fill="#2e5fae"/>
+        <path d="M336 300 Q352 288 366 300 L372 330 Q352 312 332 332Z" fill="#e9eefb"/>
+        <circle cx="351" cy="284" r="13" fill="#f1c9a0"/>
+        <path d="M337 282 Q351 262 366 282 Q364 296 360 300 L342 300 Q338 292 337 282Z" fill="#e9eefb"/>
+        <circle cx="351" cy="286" r="12" fill="#f1c9a0"/>
+        <ellipse cx="351" cy="258" rx="14" ry="4" fill="none" stroke="#f7c948" stroke-width="2"/>
+      </g>
+
+      <!-- 4 JOSÉ -->
+      <g id="p4" class="piece">
+        <path d="M432 400 L440 312 Q462 300 484 312 L492 400Z" fill="#8a5a2b"/>
+        <path d="M440 312 Q462 296 484 312 L470 330 L455 330Z" fill="#c9a064"/>
+        <circle cx="462" cy="288" r="13" fill="#e8b98c"/>
+        <path d="M449 284 Q462 268 475 284 Q474 304 462 312 Q450 304 449 284Z" fill="#4b2f1b"/>
+        <circle cx="462" cy="286" r="10" fill="#e8b98c"/>
+        <rect x="502" y="260" width="5" height="142" fill="#5a3a1c"/>
+        <path d="M504 260 q-10 -2 -8 -14" stroke="#5a3a1c" stroke-width="5" fill="none"/>
+      </g>
+
+      <!-- 6 EL PESEBRE -->
+      <g id="p6" class="piece">
+        <polygon points="372,352 428,352 440,392 360,392" fill="#8a5a2b"/>
+        <path d="M368 352 L432 352" stroke="#5a3a1c" stroke-width="5"/>
+        <path d="M376 356 Q400 340 424 356 L430 360 H370Z" fill="#e0b84f"/>
+        <path d="M360 392 L350 402M440 392 L450 402" stroke="#5a3a1c" stroke-width="5"/>
+      </g>
+
+      <!-- 7 EL NIÑO JESÚS -->
+      <g id="p7" class="piece">
+        <circle class="glow" cx="400" cy="345" r="62" fill="url(#halo)"/>
+        <ellipse cx="400" cy="352" rx="22" ry="9" fill="#fffaf0"/>
+        <circle cx="400" cy="340" r="9" fill="#f4d3ae"/>
+        <path d="M391 337 q9 -9 18 0" fill="none" stroke="#fffaf0" stroke-width="3"/>
+        <circle cx="397" cy="341" r=".9" fill="#333"/><circle cx="403" cy="341" r=".9" fill="#333"/>
+      </g>
+
+      <!-- 2 ÁNGEL GABRIEL -->
+      <g id="p2" class="piece">
+        <circle cx="150" cy="150" r="60" fill="url(#halo)" class="glow"/>
+        <path d="M150 140 Q95 100 100 170 Q125 160 150 165Z" fill="#fff" opacity=".95"/>
+        <path d="M150 140 Q205 100 200 170 Q175 160 150 165Z" fill="#fff" opacity=".95"/>
+        <path d="M150 135 L128 215 Q150 225 172 215Z" fill="#fdfaf0"/>
+        <circle cx="150" cy="122" r="13" fill="#f4d3ae"/>
+        <path d="M137 120 Q150 100 163 120 Q150 112 137 120Z" fill="#d9a441"/>
+        <ellipse cx="150" cy="104" rx="14" ry="4" fill="none" stroke="#f7c948" stroke-width="2.5"/>
+      </g>
+
+      <!-- 8 LA ESTRELLA -->
+      <g id="p8" class="piece">
+        <polygon points="385,150 415,150 470,400 330,400" fill="url(#ray)"/>
+        <circle cx="400" cy="90" r="55" fill="url(#halo)" class="glow"/>
+        <use href="#starShape" x="400" y="90" fill="#ffe27a" stroke="#fff6c2" stroke-width="2" transform="translate(0,0)"/>
+      </g>
+
+      <!-- 9 PASTORES -->
+      <g id="p9" class="piece">
+        <g>
+          <path d="M92 410 L100 340 Q118 330 136 340 L142 410Z" fill="#7b4f2a"/>
+          <circle cx="118" cy="322" r="12" fill="#e8b98c"/>
+          <path d="M104 318 Q118 300 132 318Z" fill="#c44536"/>
+          <rect x="150" y="300" width="4" height="112" fill="#5a3a1c"/><path d="M152 300 q14 -4 12 12" stroke="#5a3a1c" stroke-width="4" fill="none"/>
+        </g>
+        <g>
+          <path d="M190 412 L196 355 Q210 348 224 355 L228 412Z" fill="#3c6e47"/>
+          <circle cx="210" cy="340" r="10" fill="#e8b98c"/>
+          <path d="M200 337 Q210 322 220 337Z" fill="#f2e9d0"/>
+        </g>
+        <g fill="#fff">
+          <ellipse cx="250" cy="418" rx="17" ry="11"/><circle cx="238" cy="413" r="6" fill="#444"/>
+          <ellipse cx="60" cy="425" rx="15" ry="10"/><circle cx="49" cy="421" r="5.5" fill="#444"/>
+        </g>
+        <g stroke="#444" stroke-width="2"><path d="M243 428v6M257 428v6M54 433v5M66 433v5"/></g>
+      </g>
+
+      <!-- 10 MAGOS -->
+      <g id="p10" class="piece">
+        <g>
+          <path d="M538 412 L546 345 Q562 336 578 345 L586 412Z" fill="#7b2f8f"/>
+          <circle cx="562" cy="328" r="11" fill="#d9a074"/>
+          <polygon points="550,320 554,304 562,314 570,304 574,320" fill="#f7c948"/>
+          <rect x="590" y="372" width="18" height="16" fill="#f7c948"/><rect x="587" y="368" width="24" height="6" fill="#c9962a"/>
+        </g>
+        <g>
+          <path d="M612 414 L619 355 Q634 347 649 355 L656 414Z" fill="#1f7a8c"/>
+          <circle cx="634" cy="338" r="11" fill="#8a5a3a"/>
+          <polygon points="622,330 626,314 634,324 642,314 646,330" fill="#f7c948"/>
+          <circle cx="664" cy="392" r="9" fill="#d9d9d9" stroke="#aaa"/>
+        </g>
+        <g>
+          <path d="M686 414 L693 352 Q708 344 723 352 L730 414Z" fill="#b5362b"/>
+          <circle cx="708" cy="335" r="11" fill="#f0c9a4"/>
+          <polygon points="696,327 700,311 708,321 716,311 720,327" fill="#f7c948"/>
+          <path d="M736 388 q8 -10 16 0 v14 h-16z" fill="#8a4b2a"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="progress">
+      <div class="bar"><i id="fill"></i></div>
+      <div class="count"><span id="n">0</span>/10</div>
+    </div>
+  </section>
+
+  <aside>
+    <section class="panel">
+      <h2>¿Qué palabra falta?</h2>
+      <form id="form" autocomplete="off">
+        <label for="word">Escribe una palabra clave:</label>
+        <div class="row">
+          <input id="word" maxlength="24" placeholder="Escribe aquí…" autofocus>
+          <button type="submit">Añadir ✦</button>
+          <button type="button" id="hintBtn" class="hintbtn">💡 Pista</button>
+        </div>
+        <div id="msg" role="alert"></div>
+      </form>
+      <div id="cardBox"></div>
+      <div class="final" id="final">
+        <h2>🎄 ¡Pesebre completo! 🎄</h2>
+        <p class="fw" id="finalWords"></p><p class="fh" id="finalHints"></p><p>Diez palabras clave y diez piezas, pero una sola razón: <b>“Dios con nosotros”</b>. El mismo Jesús que nació en Belén volverá pronto por los suyos. <i>(Juan 14:1-3)</i></p>
+        <button class="ghost" id="reset" type="button">Armar de nuevo</button>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:20px">
+      <h2>La Navidad significa…</h2>
+      <div class="meanings" id="meanings"></div>
+    </section>
+  </aside>
+</main>
+<footer>Basado en la Biblia (RVR60) y en la enseñanza adventista · “El Deseado de todas las gentes”, E. G. de White · Concurso de Navidad</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
